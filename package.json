@@ -63,6 +63,7 @@
     ],
     "dependencies": [],
     "consumes": [],
-    "mcpPrimitivePrefixes": []
+    "mcpPrimitivePrefixes": [],
+    "uiSurface": "bundled-react"
   }
 }
