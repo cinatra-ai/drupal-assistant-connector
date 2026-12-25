@@ -165,7 +165,7 @@ function DrupalMcpToolsSection({
         Cinatra automatically registers the drupal/mcp_tools module as an MCP server for each configured Drupal site. Install the module on each Drupal site — once reachable, its tools are available to all Cinatra agents automatically.
       </p>
       {mcpStatuses.length === 0 ? (
-        <div className="rounded-card border border-line bg-surface p-4 text-sm text-muted-foreground">
+        <div data-corner="box" className="rounded-xl border border-line bg-surface p-4 text-sm text-muted-foreground">
           No Drupal instances configured. Add a Drupal connector in{" "}
           <Button
             asChild
@@ -194,7 +194,7 @@ function DrupalMcpToolsSection({
                       ? `Module not enabled. Install drupal/mcp_tools and enable the mcp_tools_remote submodule on this site.`
                       : `Site unreachable. Check that ${s.siteUrl} is accessible from this server.`;
             return (
-              <div key={s.id} className="rounded-card flex flex-col gap-1 border border-line p-3">
+              <div key={s.id} data-corner="box" className="rounded-xl flex flex-col gap-1 border border-line p-3">
                 <div className="flex items-center gap-2">
                   <span className="text-sm font-medium text-foreground">{s.name}</span>
                   <Badge variant={variant}>{label}</Badge>
