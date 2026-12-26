@@ -172,7 +172,7 @@ function DrupalMcpToolsSection({
             variant="link"
             className="inline h-auto whitespace-normal p-0 text-[length:inherit] font-normal text-inherit underline underline-offset-2 hover:text-foreground"
           >
-            <Link href="/connectors/drupal">Connectors &rsaquo; Drupal</Link>
+            <Link href="/connectors/cinatra-ai/drupal-mcp-connector/setup">Connectors &rsaquo; Drupal</Link>
           </Button>{" "}
           to enable the MCP integration.
         </div>
