@@ -136,6 +136,9 @@ describe("DrupalMcpToolsSection — status rendering (extracted for tab-content 
     const sectionSrc = flat.slice(flat.indexOf("function DrupalMcpToolsSection"));
     // Empty state: no Drupal instances configured yet.
     expect(sectionSrc).toContain("No Drupal instances configured");
+    expect(sectionSrc).toContain(
+      '<Link href="/connectors/cinatra-ai/drupal-mcp-connector/setup">Connectors &rsaquo; Drupal</Link>',
+    );
     // Populated state: per-instance status badge + hint copy for each
     // reachability status this connector's deps type can report.
     expect(sectionSrc).toContain('s.isPrivate ? "outline" : s.status === "registered" ? "default" : "secondary"');
