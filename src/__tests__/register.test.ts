@@ -6,6 +6,8 @@
 // the settings page / its "use server" action resolve it — and an unbound
 // slot fails LOUD naming the package and the registration step.
 
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it, vi, beforeEach } from "vitest";
 
 import { register } from "../register";
@@ -31,6 +33,12 @@ function activateWithServices(impls: Record<string, unknown>) {
 beforeEach(() => {
   vi.clearAllMocks();
   _resetDrupalAssistantDepsForTests();
+});
+
+it("declares Drupal as the paired brand and keeps the connector logo", () => {
+  const { cinatra } = JSON.parse(readFileSync(join(process.cwd(), "package.json"), "utf8"));
+  expect(cinatra.pairedBrand).toBe("Drupal");
+  expect(cinatra.logo).toBe("./cinatra/logo.svg");
 });
 
 describe("register(ctx) — deps binding (cinatra#172 Stage H2)", () => {
